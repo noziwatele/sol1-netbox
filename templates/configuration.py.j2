@@ -1,6 +1,10 @@
 {{ ansible_managed | comment }}
 import json
 import os
+{{ netbox_config_module_imports | default('') }}
+from netbox_branching.utilities import DynamicSchemaDict
+
+{{ netbox_config_custom_functions | default('') }}
 
 {% if netbox_metrics_enabled %}
 if "prometheus_multiproc_dir" in os.environ:
@@ -16,13 +20,13 @@ if "prometheus_multiproc_dir" in os.environ:
 
 {% if netbox_stable and netbox_stable_version is version('4.3', '>=') or
       netbox_git and _netbox_git_contains_database_rename.rc == 0 %}
-DATABASES = {
+DATABASES = DynamicSchemaDict({
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
 {% filter indent(first=true) %}
 {% include 'configuration.d/databases.j2' %}
 {% endfilter %}
-    }
+    })
 {% else %}
 DATABASE = {
 {% include 'configuration.d/databases.j2' %}
