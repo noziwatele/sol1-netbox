@@ -26,12 +26,12 @@ DATABASES = DynamicSchemaDict({
 {% filter indent(first=true) %}
 {% include 'configuration.d/databases.j2' %}
 {% endfilter %}
-    })
+    }
 {% else %}
 DATABASE = {
 {% include 'configuration.d/databases.j2' %}
 {% endif %}
-}
+})
 
 {% if netbox_stable and netbox_stable_version is version('2.9.4', '>=') or
       netbox_git and _netbox_git_contains_rq_timeout.rc == 0 %}
